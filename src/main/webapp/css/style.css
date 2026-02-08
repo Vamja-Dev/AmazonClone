@@ -1,0 +1,445 @@
+/* =======================
+   ADVANCED UI VARIABLES
+======================= */
+:root {
+    --amazon-dark: #131921;
+    --amazon-light: #232f3e;
+    --amazon-orange: #ff9900;
+    --amazon-yellow: #f0c14b;
+    --amazon-yellow-hover: #ddb347;
+    --text-color: #0f1111;
+    --bg-color: #f3f3f3;
+    --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --input-focus-shadow: 0 0 3px 2px rgba(228, 121, 17, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+.header { background-color: #131921; color: white; padding: 10px 4%; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.logo { font-size: 24px; font-weight: bold; color: white; text-decoration: none; }
+.logo span { color: #ff9900; }
+.container { width: 92%; margin: auto; padding-bottom: 50px; }
+.add-btn { background: #f0c14b; border: 1px solid #a88734; padding: 10px; cursor: pointer; font-weight: bold; }
+.add-btn:hover { background: #ddb347; }
+img { transition: transform 0.3s ease; }
+.product-card:hover img { transform: scale(1.05); }
+
+/*==============
+	Suggestion
+=================*/
+
+/* Container for the suggestions */
+.search-container {
+    position: relative; /* Essential for absolute positioning of dropdown */
+}
+
+#suggestion-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    z-index: 2000;
+    display: none; /* Hidden by default */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.suggestion-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    color: #333;
+    font-size: 14px;
+}
+
+.suggestion-item:hover {
+    background-color: #f3f3f3;
+    color: var(--amazon-orange);
+}
+
+/* =======================
+   MODERN HEADER
+======================= */
+.header {
+    background-color: var(--amazon-dark);
+    color: white;
+    padding: 10px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    gap: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logo span { color: var(--amazon-orange); }
+
+.search-container {
+    flex: 1;
+    display: flex;
+    max-width: 800px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-container:focus-within {
+    box-shadow: 0 0 0 2px var(--amazon-orange);
+    border-radius: 4px;
+}
+
+.search-btn {
+    background-color: var(--amazon-orange);
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--amazon-orange); }
+
+/* =======================
+   HORIZONTAL CATEGORY ROWS 
+======================= */
+.category-section {
+    margin-bottom: 40px;
+}
+
+.category-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--amazon-orange);
+    padding-left: 12px;
+}
+
+.products-row {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px 5px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin; /* Firefox */
+}
+
+/* Custom Scrollbar for Chrome/Safari */
+.products-row::-webkit-scrollbar { height: 8px; }
+.products-row::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+/* Override product card behavior when inside a row */
+.products-row .product-card {
+    flex: 0 0 260px; /* Fixed width in horizontal rows */
+}
+
+/* =======================
+   STANDARD GRID (For Search)
+======================= */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.product-card {
+    background: white;
+    padding: 20px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    transition: var(--transition);
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--card-shadow);
+    border-color: var(--amazon-orange);
+}
+
+.product-card h3 {
+    font-size: 16px;
+    margin: 10px 0;
+    height: 45px;
+    overflow: hidden;
+}
+
+.price-tag {
+    font-size: 20px;
+    font-weight: 700;
+    color: #B12704;
+    margin-bottom: 15px;
+}
+
+.add-btn {
+    background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+    border: 1px solid #a88734;
+    padding: 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.add-btn:hover {
+    background: linear-gradient(to bottom, #f5d78e, #eeb933);
+}
+
+/* Amazon-style button press effect */
+.add-btn:active {
+    transform: translateY(1px);
+    background: linear-gradient(to bottom, #f0c14b, #f7dfa5);
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.1);
+}
+
+/* Category row scrollbar hiding for a cleaner look */
+.products-row::-webkit-scrollbar {
+    display: none; /* Hides scrollbar but allows scrolling */
+}
+.products-row {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* =======================
+   AUTH FORMS (Login/Register)
+======================= */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.form-box {
+    background: white;
+    width: 350px;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+}
+
+.form-box label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #a6a6a6;
+    border-radius: 3px;
+}
+
+.form-box input:focus {
+    border-color: #e77600;
+    box-shadow: var(--input-focus-shadow);
+    outline: none;
+}
+
+/* Prevents the toggle checkbox from taking full width */
+.form-box div input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--amazon-orange);
+    cursor: pointer;
+}
+
+.form-box div label {
+    user-select: none; /* Prevents text highlighting when clicking label */
+}
+
+/* =======================
+   TOAST
+======================= */
+#toast {
+    visibility: hidden;
+    min-width: 280px;
+    background: var(--amazon-light);
+    color: white;
+    padding: 16px;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    border-left: 5px solid var(--amazon-orange);
+    z-index: 2000;
+}
+/* =======================
+   images
+======================= */
+
+.img-container {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.1);
+}
+/* =======================
+   PASSWORD TOGGLE STYLING
+======================= */
+.show-password-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: -5px;      /* Pull closer to the password input */
+    margin-bottom: 15px;   /* Space before the button */
+}
+
+/* Specific override for the checkbox in the toggle container */
+.show-password-container input[type="checkbox"] {
+    width: 14px !important; /* Force small size */
+    height: 14px !important;
+    margin-bottom: 0 !important; /* Remove bottom margin from global input rules */
+    cursor: pointer;
+    accent-color: var(--amazon-orange);
+}
+
+.show-password-container label {
+    font-weight: 400 !important; /* Normal weight for the "Show Password" text */
+    font-size: 13px;
+    margin-top: 0 !important;    /* Reset top margin from global label rules */
+    margin-bottom: 0 !important;
+    cursor: pointer;
+    user-select: none;
+}
+
+#toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+
+@keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 20px; opacity: 1;} }
+@keyframes fadeout { from {bottom: 20px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+/* =======================
+   RESPONSIVE DESIGN
+======================= */
+
+/* --- TABLETS (Below 992px) --- */
+@media screen and (max-width: 992px) {
+    .header {
+        padding: 10px 2%;
+        gap: 10px;
+    }
+
+    .products {
+        grid-template-columns: repeat(3, 1fr); /* 3 items per row on tablets */
+        gap: 15px;
+    }
+
+    .form-box {
+        width: 90%; /* Let forms breathe on smaller screens */
+        max-width: 350px;
+    }
+}
+
+/* --- MOBILE LANDSCAPE (Below 768px) --- */
+@media screen and (max-width: 768px) {
+    .header {
+        flex-wrap: wrap; /* Wraps search bar to its own line */
+        height: auto;
+        padding: 10px 15px;
+    }
+
+    .logo {
+        order: 1;
+        font-size: 20px;
+    }
+
+    .nav-links {
+        order: 2;
+    }
+
+    .search-container {
+        order: 3;
+        flex: 0 0 100%; /* Forces search bar to take 100% width on new line */
+        margin-top: 10px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr); /* 2 items per row */
+    }
+
+    .category-title {
+        font-size: 18px;
+    }
+
+    /* Adjusting horizontal rows for touch scrolling */
+    .products-row .product-card {
+        flex: 0 0 200px; /* Slightly narrower cards for smaller screens */
+    }
+}
+
+/* --- MOBILE PORTRAIT (Below 480px) --- */
+@media screen and (max-width: 480px) {
+    .nav-links a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    .products {
+        grid-template-columns: 1fr; /* 1 item per row (full width) */
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .header {
+        padding: 8px 10px;
+    }
+
+    /* Make buttons easier to tap (Mobile UX) */
+    .add-btn {
+        padding: 12px;
+        font-size: 16px;
+    }
+}
